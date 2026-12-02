@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | Apex Luxury Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-page="signup">
+  <div class="auth-layout">
+    <aside class="auth-showcase" aria-hidden="true">
+      <div class="auth-showcase-bg"></div>
+      <div class="auth-showcase-content">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-emblem">A</span>
+          <span class="brand-text">
+            <span class="brand-title" style="color:#ffffff;">Apex Motors</span>
+            <span class="brand-sub">Luxury Showroom</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="auth-showcase-content auth-showcase-quote">
+        <h2>Begin Your Bespoke Ownership Journey</h2>
+        <p>
+          Register for a customer account to save your personal showroom profile, reserve luxury vehicles online, and download official booking receipts anytime.
+        </p>
+        <div class="auth-highlights">
+          <div class="auth-highlight-card">
+            <strong>Private Portal</strong>
+            <span>Manage your personal registration &amp; payment preferences.</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>Priority Allocation</strong>
+            <span>Direct showroom booking status updates in real time.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-panel-top">
+        <a href="index.html" class="btn btn-ghost btn-sm">&larr; Back to Showroom</a>
+        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+      </div>
+
+      <section class="auth-card">
+        <div class="auth-card-header">
+          <h1>Create Account</h1>
+          <p>Register your client profile to access the Apex Motors portal.</p>
+        </div>
+
+        <div id="signupAlert" class="auth-alert hidden" role="alert"></div>
+
+        <form id="signupForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="signupName" class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" id="signupName" class="form-control" placeholder="e.g. Aarav Mehta" autocomplete="name" required />
+            <span class="form-error" id="signupNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail" class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" id="signupEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required />
+            <span class="form-error" id="signupEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword" class="form-label">Password <span class="required">*</span></label>
+            <div class="password-wrapper">
+              <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" autocomplete="new-password" required />
+              <button type="button" class="password-toggle" data-toggle-password="signupPassword" aria-label="Show password" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="password-strength" aria-hidden="true">
+              <span class="strength-bar"></span>
+              <span class="strength-bar"></span>
+              <span class="strength-bar"></span>
+              <span class="strength-bar"></span>
+            </div>
+            <span class="form-hint" id="passwordStrengthLabel">Minimum 6 characters</span>
+            <span class="form-error" id="signupPasswordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirm" class="form-label">Confirm Password <span class="required">*</span></label>
+            <div class="password-wrapper">
+              <input type="password" id="signupConfirm" class="form-control" placeholder="Re-enter your password" autocomplete="new-password" required />
+              <button type="button" class="password-toggle" data-toggle-password="signupConfirm" aria-label="Show password" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="form-error" id="signupConfirmError"></span>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreeTerms" required />
+            <span>I agree to the showroom privacy &amp; client data policy.</span>
+          </label>
+
+          <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.3rem;">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html" class="auth-link">Sign in</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

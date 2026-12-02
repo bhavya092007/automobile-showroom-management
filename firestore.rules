@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Users collection: users can read/update their own profile, but cannot self-assign admin role
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'customer';
+      allow update: if isAdmin() || (
+        isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Vehicles collection: publicly browsable catalogue; only administrators can mutate inventory
+    match /vehicles/{vehicleDocId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Customers collection: admins manage all; customers manage only their own registration record
+    match /customers/{customerDocId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+      );
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Bookings collection: customers create Pending bookings for themselves and can cancel own Pending;
+    // admins manage all bookings and perform transactional stock allocations.
+    match /bookings/{bookingDocId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.stockDeducted == false
+        && request.resource.data.bookingAmount is number
+        && request.resource.data.vehiclePrice is number
+        && request.resource.data.bookingAmount > 0
+        && request.resource.data.bookingAmount <= request.resource.data.vehiclePrice
+      );
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == 'Pending'
+        && request.resource.data.status == 'Cancelled'
+        && request.resource.data.stockDeducted == false
+        && request.resource.data.userId == resource.data.userId
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for any unmatched collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Luxury Motors | Automobile Showroom &amp; Fleet Catalogue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body data-page="public-catalogue">
+  <header class="public-header">
+    <nav class="container public-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-emblem">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Apex Motors</span>
+          <span class="brand-sub">Luxury Showroom</span>
+        </span>
+      </a>
+
+      <div class="public-nav-links">
+        <a href="index.html" class="public-nav-link active">Showroom</a>
+        <a href="#catalogue" class="public-nav-link">Vehicle Catalogue</a>
+        <a href="dashboard.html" class="public-nav-link">Portal</a>
+      </div>
+
+      <div class="public-nav-actions">
+        <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle Dark Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+        <div id="publicAuthActions" class="public-nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Precision Engineering &bull; Bespoke Delivery</span>
+          <h1 class="hero-title">Drive the Extraordinary with <span>Apex Motors</span></h1>
+          <p class="hero-subtitle">
+            Explore our curated collection of flagship sedans, performance coupes, luxury SUVs, and electric grand tourers with real-time showroom availability and instant online reservation.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogue" class="btn btn-primary btn-lg">Explore Fleet</a>
+            <a href="bookings.html" class="btn btn-outline btn-lg" style="color:#ffffff;border-color:rgba(255,255,255,0.35);">Book a Vehicle</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="hero-metric-val" id="heroModelsCount">6+</div>
+            <div class="hero-metric-label">Curated Flagship Models</div>
+          </div>
+          <div>
+            <div class="hero-metric-val" id="heroStockCount">22</div>
+            <div class="hero-metric-label">Units Ready for Delivery</div>
+          </div>
+          <div>
+            <div class="hero-metric-val">100%</div>
+            <div class="hero-metric-label">Certified Showroom Inventory</div>
+          </div>
+          <div>
+            <div class="hero-metric-val">24/7</div>
+            <div class="hero-metric-label">Live Booking &amp; Concierge</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue" class="catalogue-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Live Showroom Inventory</div>
+            <h2 class="section-title">Featured Vehicle Catalogue</h2>
+          </div>
+          <p class="text-secondary" id="catalogueResultCount">Loading showroom inventory...</p>
+        </div>
+
+        <div class="toolbar" style="margin-bottom: 1.75rem;">
+          <div class="toolbar-filters">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="publicSearchInput" class="form-control" placeholder="Search brand, model, or fuel..." aria-label="Search vehicles" />
+            </div>
+
+            <select id="publicBrandFilter" class="form-control filter-select" aria-label="Filter by brand">
+              <option value="">All Brands</option>
+            </select>
+
+            <select id="publicPriceFilter" class="form-control filter-select" aria-label="Filter by price range">
+              <option value="">All Price Ranges</option>
+              <option value="0-3500000">Under &#8377;35 Lakhs</option>
+              <option value="3500000-8000000">&#8377;35L &ndash; &#8377;80L</option>
+              <option value="8000000-999999999">Above &#8377;80 Lakhs</option>
+            </select>
+
+            <select id="publicSortSelect" class="form-control filter-select" aria-label="Sort vehicles">
+              <option value="newest">Newest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="publicCatalogueGrid" class="vehicle-grid">
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div class="spinner"></div>
+            <p>Connecting to showroom inventory...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick View Vehicle Modal -->
+  <div id="vehicleSpecsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="specsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="specsModalTitle">Vehicle Specifications</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeSpecsModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="specsModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeSpecsFooterBtn">Close</button>
+        <a href="bookings.html" id="specsBookNowBtn" class="btn btn-primary">Book This Vehicle</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="public-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:0.85rem;">
+            <span class="brand-emblem">A</span>
+            <span class="brand-text">
+              <span class="brand-title" style="color:#ffffff;">Apex Motors</span>
+              <span class="brand-sub">Luxury Showroom</span>
+            </span>
+          </a>
+          <p style="font-size:0.88rem;max-width:380px;">
+            Flagship Automobile Showroom Registration &amp; Management System powered by real-time cloud inventory, transparent pricing, and digital booking concierge.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Showroom Home</a></li>
+            <li><a href="#catalogue">Vehicle Catalogue</a></li>
+            <li><a href="dashboard.html">Management Portal</a></li>
+            <li><a href="bookings.html">Vehicle Bookings</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Client Access</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Customer &amp; Admin Login</a></li>
+            <li><a href="signup.html">Create Customer Account</a></li>
+            <li><a href="customers.html">Customer Registration</a></li>
+            <li><a href="profile.html">Account Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Apex Luxury Motors Pvt. Ltd. All rights reserved.</span>
+        <span>Showroom Hours: Mon &ndash; Sun, 10:00 AM &ndash; 8:00 PM IST</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/vehicles.js"></script>
+</body>
+</html>

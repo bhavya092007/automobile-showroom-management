@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Apex Luxury Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="public-header">
+    <nav class="container public-nav">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-emblem">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Apex Motors</span>
+          <span class="brand-sub">Luxury Showroom</span>
+        </span>
+      </a>
+      <div class="public-nav-actions">
+        <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle Dark Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+        <div id="publicAuthActions" class="public-nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="error-page">
+    <div style="max-width:520px;">
+      <div class="error-code">404</div>
+      <h1 style="font-size:1.85rem;margin-bottom:0.75rem;">Showroom Route Not Found</h1>
+      <p class="text-secondary" style="margin-bottom:1.75rem;">
+        The page or vehicle listing you are looking for may have been moved or does not exist.
+      </p>
+      <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary">Return to Showroom</a>
+        <a href="dashboard.html" class="btn btn-outline">Open Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initPublicNav } from './js/auth.js';
+    initPublicNav();
+  </script>
+</body>
+</html>
